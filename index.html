@@ -1,26 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Junior Java Developer | Portfolio</title>
+  <title>Niloofar Amirzadeh | Java & Fullstack Developer</title>
+  <meta name="description" content="Portfolio of Niloofar Amirzadeh, Java and fullstack developer in Stockholm. Former backend developer, studying Java development at Nackademin.">
 
-     <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 
+  <!-- Styles for the icon links (added on top of style.css) -->
+  <style>
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .profile-card .social-links {
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .icon-github   { background: #333333; }
+    .icon-linkedin { background: #0A66C2; }
+    .icon-email    { background: #DB4437; }
+    .icon-link:hover,
+    .icon-link:focus-visible {
+      transform: translateY(-2px);
+      opacity: 0.8;
+    }
+    .icon-link svg {
+      width: 20px;
+      height: 20px;
+    }
+    .profile-name {
+      margin: 16px 0 4px;
+    }
+    .item-meta {
+      opacity: 0.75;
+      font-size: 0.95em;
+    }
+    .experience-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .experience-list li {
+      margin-bottom: 4px;
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- SVG icons, defined once and reused below -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </symbol>
+    <symbol id="icon-email" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M22 6l-10 7L2 6"/>
+      </g>
+    </symbol>
+  </svg>
+
   <!-- Navigation -->
   <header>
     <nav class="container">
-      <a href="#home" class="logo">HOME</a>
+      <a href="#home" class="logo">Niloofar Amirzadeh</a>
 
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </div>
@@ -33,7 +100,7 @@
       <div class="hero">
 
         <div>
-          <div class="eyebrow">Hello, welcome to my portfolio</div>
+          <div class="eyebrow">Java &amp; Fullstack Developer · Stockholm</div>
 
           <h1>
             Hi, I'm <span>Niloofar Amirzadeh</span><br>
@@ -41,51 +108,61 @@
           </h1>
 
           <p>
-            I'm an aspiring Java developer with a passion for
-            object-oriented programming, backend development,
-            clean code and problem-solving.
+            I have a Bachelor's degree in Software Engineering and two years
+            of experience as a backend developer. I'm now studying Java
+            development at Nackademin and building fullstack applications
+            with Java, JavaScript and React.
           </p>
 
           <p>
-            I enjoy turning ideas into working applications
-            and continuously improving my programming skills.
+            Open to an internship (LIA) or a junior developer role.
           </p>
 
           <div class="buttons">
             <a class="btn btn-primary" href="#projects">
               View My Projects
             </a>
+          </div>
 
-            <a class="btn btn-outline"
+          <div class="social-links" style="margin-top:16px">
+            <a class="icon-link icon-github"
                href="https://github.com/niloofar-amirzadeh"
                target="_blank"
-               rel="noopener noreferrer">
-              GitHub
+               rel="noopener noreferrer"
+               aria-label="GitHub" title="GitHub">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
             </a>
-
-            <a class="btn btn-outline"
-               href="cv.pdf"
-               download>
-              Download CV
+            <a class="icon-link icon-linkedin"
+               href="https://www.linkedin.com/in/niloofar-amirzadeh/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn" title="LinkedIn">
+              <svg aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+            </a>
+            <a class="icon-link icon-email"
+               href="mailto:amirzadeh.niloofar@gmail.com"
+               aria-label="Email" title="Email">
+              <svg aria-hidden="true"><use href="#icon-email"></use></svg>
             </a>
           </div>
         </div>
 
         <div class="profile-card">
-          <!-- Replace profile.jpg with your own image -->
+          <!-- Replace the src with your own photo, e.g. src="profile.jpg" -->
           <img
             class="profile-image"
-            src="https://placehold.co/400x400/29334e/ffffff?text=Your+Photo"
-            alt="Profile photo placeholder"
+            src="https://placehold.co/400x400/29334e/ffffff?text=Photo"
+            alt="Niloofar Amirzadeh"
           >
 
-          <h3>Your Name</h3>
-          <p>Junior Java Developer</p>
+          <h3 class="profile-name">Niloofar Amirzadeh</h3>
+          <p>Java &amp; Fullstack Developer</p>
           <p>Stockholm, Sweden</p>
 
           <div class="skill-tags" style="justify-content:center">
             <span class="tag">Java</span>
-            <span class="tag">OOP</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
             <span class="tag">Git</span>
           </div>
         </div>
@@ -97,32 +174,37 @@
       <div class="container">
         <h2 class="section-title">About Me</h2>
         <p class="section-subtitle">
-          A little more about who I am.
+          From backend code to the classroom, and back to code.
         </p>
 
         <div class="about-text">
           <p>
-            I am a motivated Java development student who
-            enjoys learning how software systems work and
-            how to build reliable applications.
+            I have written backend code that ran in production, and I have
+            taught five-year-olds how to count. Both take patience, logical
+            thinking and the ability to explain things simply.
           </p>
 
           <p>
-            My main interests are backend development,
-            object-oriented design, APIs, databases and
-            software architecture.
+            I studied Software Engineering and then worked for two years as a
+            backend developer at Holoo Software, a company that builds a large
+            accounting system. I developed backend features in C++ and Java,
+            worked on bug fixing in existing code and led smaller projects,
+            which taught me how much planning and communication matter in a
+            development team.
           </p>
 
           <p>
-            Through practical projects, I am developing my
-            skills in Java, exception handling, collections,
-            file handling, unit testing and teamwork using Git.
+            After moving to Sweden, I became a certified preschool teacher
+            (Uppsala University) and worked in Solna and Sundbyberg. Now I'm
+            returning to what I trained for. At Nackademin I'm deepening my
+            skills in Java, object-oriented design, testing and web
+            development.
           </p>
 
           <p>
-            I am looking for opportunities where I can
-            contribute, learn from experienced developers
-            and grow professionally.
+            I'm looking for an internship (LIA) or a junior role where I can
+            contribute to a team, learn from experienced developers and keep
+            growing as a fullstack developer.
           </p>
         </div>
       </div>
@@ -134,57 +216,59 @@
         <h2 class="section-title">Technical Skills</h2>
 
         <p class="section-subtitle">
-          Technologies and concepts I work with and study.
+          What I work with and what I'm learning right now.
         </p>
 
         <div class="grid">
 
           <div class="card">
-            <h3>☕ Java Development</h3>
+            <h3>Java &amp; Backend</h3>
             <p>
-              Building applications using core Java
-              and object-oriented principles.
+              Applications built with core Java and
+              object-oriented principles.
             </p>
 
             <div class="skill-tags">
               <span class="tag">Java</span>
               <span class="tag">OOP</span>
-              <span class="tag">Inheritance</span>
-              <span class="tag">Interfaces</span>
-              <span class="tag">Generics</span>
               <span class="tag">Collections</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>🛠 Tools & Testing</h3>
-            <p>
-              Working with development tools,
-              version control and testing.
-            </p>
-
-            <div class="skill-tags">
-              <span class="tag">IntelliJ IDEA</span>
-              <span class="tag">Git</span>
-              <span class="tag">GitHub</span>
-              <span class="tag">JUnit 5</span>
-              <span class="tag">Maven</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>🌐 Backend & Web</h3>
-            <p>
-              Exploring backend applications,
-              databases and web technologies.
-            </p>
-
-            <div class="skill-tags">
+              <span class="tag">Generics</span>
               <span class="tag">SQL</span>
               <span class="tag">REST APIs</span>
+              <span class="tag">C++</span>
+              <span class="tag">Spring Boot (learning)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Frontend</h3>
+            <p>
+              Web interfaces with modern JavaScript
+              and React.
+            </p>
+
+            <div class="skill-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">React</span>
               <span class="tag">HTML</span>
               <span class="tag">CSS</span>
-              <span class="tag">Spring Boot - Learning</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tools &amp; Ways of Working</h3>
+            <p>
+              Version control, testing, build tools
+              and project management.
+            </p>
+
+            <div class="skill-tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">IntelliJ IDEA</span>
+              <span class="tag">JUnit 5</span>
+              <span class="tag">Maven</span>
+              <span class="tag">Project Management</span>
             </div>
           </div>
 
@@ -198,7 +282,7 @@
         <h2 class="section-title">My Projects</h2>
 
         <p class="section-subtitle">
-          A selection of Java projects and programming exercises.
+          Java projects from my studies at Nackademin.
         </p>
 
         <div class="grid">
@@ -213,18 +297,19 @@
             <h3>Battle Arena</h3>
 
             <p>
-              A turn-based Java battle game with characters,
+              A turn-based battle game in Java with characters,
               health points, attacks and game logic.
             </p>
 
             <div class="skill-tags">
               <span class="tag">Java</span>
               <span class="tag">OOP</span>
-              <span class="tag">GitHub</span>
+              <span class="tag">Inheritance</span>
             </div>
 
+            <!-- Replace with the link to the Battle Arena repository -->
             <a class="project-link"
-               href="https://github.com/YOUR-USERNAME"
+               href="https://github.com/niloofar-amirzadeh"
                target="_blank"
                rel="noopener noreferrer">
               View on GitHub →
@@ -241,9 +326,9 @@
             <h3>Plant Hotel</h3>
 
             <p>
-              A Java application that calculates daily
-              watering requirements for different plant types,
-              using polymorphism, inheritance and enums.
+              Calculates daily watering needs for different
+              plant types, using polymorphism, abstract classes
+              and enums.
             </p>
 
             <div class="skill-tags">
@@ -253,7 +338,7 @@
             </div>
 
             <a class="project-link"
-               href="https://github.com/niloofar-amirzadeh/theGreenestPlantHotel.git"
+               href="https://github.com/niloofar-amirzadeh/theGreenestPlantHotel"
                target="_blank"
                rel="noopener noreferrer">
               View on GitHub →
@@ -270,9 +355,9 @@
             <h3>Book Manager</h3>
 
             <p>
-              A Java console application for storing
-              and loading book information using
-              file handling and serialization.
+              A console application that saves and loads
+              book information with file handling and
+              serialization.
             </p>
 
             <div class="skill-tags">
@@ -281,14 +366,45 @@
               <span class="tag">Collections</span>
             </div>
 
+            <!-- Replace with the link to the Book Manager repository -->
             <a class="project-link"
-               href="https://github.com/YOUR-USERNAME"
+               href="https://github.com/niloofar-amirzadeh"
                target="_blank"
                rel="noopener noreferrer">
               View on GitHub →
             </a>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">
+          Where I have worked.
+        </p>
+
+        <div class="education-item">
+          <h3>Backend Developer · Holoo Software</h3>
+          <p class="item-meta">Bandar Abbas, Iran | Nov 2015 – Nov 2017</p>
+          <ul class="experience-list">
+            <li>Developed backend features in C++ and Java for a large accounting system in production</li>
+            <li>Worked in the development team on new features and bug fixing in existing code</li>
+            <li>Led smaller projects: planning, prioritizing tasks and coordinating between developers and stakeholders</li>
+          </ul>
+        </div>
+
+        <div class="education-item">
+          <h3>Certified Preschool Teacher · Sundbyberg &amp; Solna</h3>
+          <p class="item-meta">Stockholm | Aug 2024 – Aug 2026</p>
+          <ul class="experience-list">
+            <li>Planned, documented and evaluated teaching based on the national curriculum</li>
+            <li>Used digital tools in teaching and documentation</li>
+            <li>Worked closely with colleagues and parents, with pedagogical responsibility in the team</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -303,16 +419,20 @@
 
         <div class="education-item">
           <h3>Java Developer</h3>
-          <p>Vocational Higher Education (YH)</p>
-          <p>School Name | Start Year – End Year</p>
+          <p>Vocational Higher Education (YH) · Nackademin, Stockholm</p>
+          <p class="item-meta">Aug 2026 – Jun 2028 (ongoing)</p>
         </div>
 
         <div class="education-item">
-          <h3>Continuous Learning</h3>
-          <p>
-            Java, backend development, object-oriented
-            programming, testing and software design.
-          </p>
+          <h3>Preschool Teacher Degree</h3>
+          <p>Uppsala University</p>
+          <p class="item-meta">2021 – 2024 · Certified preschool teacher</p>
+        </div>
+
+        <div class="education-item">
+          <h3>Bachelor's Degree in Software Engineering</h3>
+          <p>Islamic Azad University, Iran</p>
+          <p class="item-meta">2010 – 2015</p>
         </div>
       </div>
     </section>
@@ -325,30 +445,31 @@
           <h2 class="section-title">Let's Connect</h2>
 
           <p>
-            Interested in collaborating or discussing
-            a junior developer opportunity?
+            Looking for an intern (LIA) or a junior developer
+            who already knows what production code and teamwork look like?
           </p>
 
-          <p>Feel free to get in touch!</p>
+          <p>I'd be happy to hear from you.</p>
 
-          <div class="buttons">
-            <a class="btn btn-primary"
-               href="mailto:amirzadeh.niloofar@gmail.com">
-              Email Me
+          <div class="social-links" style="justify-content:center; margin-top:16px">
+            <a class="icon-link icon-email"
+               href="mailto:amirzadeh.niloofar@gmail.com"
+               aria-label="Email" title="Email">
+              <svg aria-hidden="true"><use href="#icon-email"></use></svg>
             </a>
-
-            <a class="btn btn-outline"
+            <a class="icon-link icon-linkedin"
                href="https://www.linkedin.com/in/niloofar-amirzadeh/"
                target="_blank"
-               rel="noopener noreferrer">
-              LinkedIn
+               rel="noopener noreferrer"
+               aria-label="LinkedIn" title="LinkedIn">
+              <svg aria-hidden="true"><use href="#icon-linkedin"></use></svg>
             </a>
-
-            <a class="btn btn-outline"
+            <a class="icon-link icon-github"
                href="https://github.com/niloofar-amirzadeh"
                target="_blank"
-               rel="noopener noreferrer">
-              GitHub
+               rel="noopener noreferrer"
+               aria-label="GitHub" title="GitHub">
+              <svg aria-hidden="true"><use href="#icon-github"></use></svg>
             </a>
           </div>
 
@@ -365,7 +486,7 @@
     const year = new Date().getFullYear();
 
     document.getElementById("copyright").textContent =
-      `© ${year} Your Name | Junior Java Developer`;
+      `© ${year} Niloofar Amirzadeh | Java & Fullstack Developer`;
   </script>
 
 </body>
